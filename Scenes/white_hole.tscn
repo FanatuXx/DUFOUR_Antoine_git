@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://bjbce58sv8cma"]
+
+[ext_resource type="Texture2D" uid="uid://dyrw7nv02c5om" path="res://Assets/Textures/Cercle_blanc_avec_bordure_noire.svg.webp" id="1_nd2rb"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_iixf4"]
+
+[node name="WhiteHole" type="Area2D" unique_id=1427066172]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=998271544]
+shape = SubResource("CircleShape2D_iixf4")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1024519425]
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("1_nd2rb")
