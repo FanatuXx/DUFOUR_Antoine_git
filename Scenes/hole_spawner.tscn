@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bcpte0ew2wu4d"]
+
+[ext_resource type="Script" uid="uid://kb523ofpn4r" path="res://Scripts/holes_spawner.gd" id="1_6p56b"]
+
+[node name="HoleSpawner" type="Marker2D" unique_id=1951276810]
+script = ExtResource("1_6p56b")
