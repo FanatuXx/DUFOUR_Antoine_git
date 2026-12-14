@@ -1,9 +1,13 @@
 [gd_scene format=3 uid="uid://6mlov4kkixsw"]
 
 [ext_resource type="Texture2D" uid="uid://bayrtt8j8de8i" path="res://Assets/Textures/bg_space_seamless.png" id="1_jjgbg"]
+[ext_resource type="Script" uid="uid://bpl4kppxpeko7" path="res://Scripts/main.gd" id="1_jjvhh"]
 [ext_resource type="PackedScene" uid="uid://b6o6nqmfor5q0" path="res://Scenes/character.tscn" id="2_bo1nx"]
+[ext_resource type="PackedScene" uid="uid://cn2pww8l6ffe1" path="res://Scenes/black_hole.tscn" id="3_8gbba"]
+[ext_resource type="PackedScene" uid="uid://bjbce58sv8cma" path="res://Scenes/white_hole.tscn" id="5_kry3j"]
 
 [node name="Main" type="Node" unique_id=1003595295]
+script = ExtResource("1_jjvhh")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=263061767]
 position = Vector2(573, 322.99997)
@@ -11,5 +15,12 @@ scale = Vector2(1.2666667, 1.3296295)
 texture = ExtResource("1_jjgbg")
 
 [node name="Character" parent="." unique_id=355651796 instance=ExtResource("2_bo1nx")]
+unique_name_in_owner = true
 position = Vector2(606, 371)
 speed = 150.0
+
+[node name="BlackHole" parent="." unique_id=2018753138 instance=ExtResource("3_8gbba")]
+position = Vector2(193, 161)
+
+[node name="WhiteHole" parent="." unique_id=1427066172 instance=ExtResource("5_kry3j")]
+position = Vector2(908, 147)
