@@ -11,6 +11,9 @@ var direction: float = -1
 var rotation_direction: float = 0.0
 var screen: Rect2
 
+## Signal
+## signal on_load_new_zone()
+
 
 ##BUILT-IN FUNCTIONS
 func _ready() -> void:
@@ -27,6 +30,7 @@ func _physics_process(delta: float) -> void:
 	
 	## When the character reaches the end of the screen, its position is set to the oppoiste side (top <-> down & left <-> right) 
 	if (position.x >= screen.end.x):
+		## on_load_new_zone.emit() ## "Fake" entering in a new zone 
 		position.x = screen.position.x + 1 ## I add (or subtract) 1 to be sure not to fall in an infinite loop of setting the position to the opposite side
 		
 	if (position.x <= screen.position.x):
