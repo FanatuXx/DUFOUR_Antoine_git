@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://5nojianxdssf"]
+
+[ext_resource type="Texture2D" uid="uid://bvnqodij4d5r4" path="res://Assets/Textures/Rond_rouge.png" id="1_vy03h"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_75vu4"]
+radius = 23.749998
+
+[node name="Merchandise" type="Node2D" unique_id=1528295613]
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1659406048]
+scale = Vector2(0.8, 0.8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1254407686]
+shape = SubResource("CircleShape2D_75vu4")
+
+[node name="Sprite2D" type="Sprite2D" parent="Area2D" unique_id=1214453602]
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("1_vy03h")
