@@ -32,41 +32,43 @@ texture = ExtResource("1_jjgbg")
 unique_name_in_owner = true
 position = Vector2(576, 324)
 speed = 150.0
-
-[node name="BlackHole" parent="." unique_id=2018753138 instance=ExtResource("3_8gbba")]
-position = Vector2(193, 161)
-
-[node name="WhiteHole" parent="." unique_id=1427066172 instance=ExtResource("5_kry3j")]
-position = Vector2(908, 147)
+margin = 20.0
 
 [node name="HoleSpawner" parent="." unique_id=1951276810 instance=ExtResource("6_21xkr")]
+unique_name_in_owner = true
 position = Vector2(576, 324)
+black_holes = Array[PackedScene]([ExtResource("3_8gbba"), ExtResource("3_8gbba"), ExtResource("3_8gbba")])
+white_holes = Array[PackedScene]([ExtResource("5_kry3j"), ExtResource("5_kry3j"), ExtResource("5_kry3j")])
 
 [node name="NewZoneLimit" type="Node2D" parent="." unique_id=337884933]
 unique_name_in_owner = true
 script = ExtResource("7_6bp64")
 
 [node name="UpLimit" type="Area2D" parent="NewZoneLimit" unique_id=986367701]
-position = Vector2(576, -20)
+unique_name_in_owner = true
+position = Vector2(576, -40)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="NewZoneLimit/UpLimit" unique_id=1921201813]
 position = Vector2(0, 2.5)
 shape = SubResource("RectangleShape2D_21xkr")
 
 [node name="LeftLimit" type="Area2D" parent="NewZoneLimit" unique_id=1802906164]
-position = Vector2(-20, 324)
+unique_name_in_owner = true
+position = Vector2(-40, 324)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="NewZoneLimit/LeftLimit" unique_id=149137458]
 shape = SubResource("RectangleShape2D_6bp64")
 
 [node name="DownLimit" type="Area2D" parent="NewZoneLimit" unique_id=14022093]
-position = Vector2(576, 668)
+unique_name_in_owner = true
+position = Vector2(576, 688)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="NewZoneLimit/DownLimit" unique_id=1549098208]
 shape = SubResource("RectangleShape2D_344ge")
 
 [node name="RightLimit" type="Area2D" parent="NewZoneLimit" unique_id=1600785001]
-position = Vector2(1174, 324)
+unique_name_in_owner = true
+position = Vector2(1194, 324)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="NewZoneLimit/RightLimit" unique_id=382303239]
 shape = SubResource("RectangleShape2D_ynf5e")
