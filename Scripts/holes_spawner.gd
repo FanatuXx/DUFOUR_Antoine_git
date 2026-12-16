@@ -3,15 +3,75 @@ class_name HoleSpawner
 
 ## The hole spawner is in charge of spawning a black hole & a white hole when launching the game, but also when the character reach the side of the screen (to "fake" a new scene)
 
+## Scene elements
+@onready var new_zone_limit: NewZoneLimit = %NewZoneLimit
+
 ## Parameters 
 @export var black_holes: Array[PackedScene]
 @export var white_holes: Array[PackedScene]
+@export var distance: float = 0.0
 
-# Called when the node enters the scene tree for the first time.
+
+## Signal
+signal on_hole_created(new_hole: Hole)
+
+
+## BUILT-IN FUNCTIONS
 func _ready() -> void:
-	pass # Replace with function body.
+	connect_callbacks()
+	spawn_new_hole(black_holes.pick_random())
+	spawn_new_hole(white_holes.pick_random())
+	
+	
+## CUSTOM FUNCTIONS
+func connect_callbacks():
+	new_zone_limit.on_character_entered.connect(renew_holes.call_deferred)
+
+# Clear black & whites holes & create new ones
+func renew_holes():
+	clear_holes()
+	spawn_new_hole(black_holes.pick_random())
+	spawn_new_hole(white_holes.pick_random())
+		
+# Create either a black or a white hole, and execute renew_holes if the distance between them is too short
+func spawn_new_hole(scene_to_spawn: PackedScene):
+	var screen: Rect2 = get_viewport_rect()
+	
+	var new_hole: Hole = scene_to_spawn.instantiate() as Hole
+	if (not new_hole):
+		print("Scene type not correct, should be: new_hole")
+		return
+
+	if (new_hole is Hole):
+		add_child(new_hole)
+
+	var margin := new_hole.margin 
+	
+	new_hole.global_position.x = randf_range(screen.position.x + margin, screen.end.x - margin)
+	new_hole.global_position.y = randf_range(screen.position.y + margin, screen.end.y - margin)
+	
+	if (get_child_count() > 1):
+		distance = get_child(0).position.distance_to(get_child(1).position)
+		if (distance < 400):
+			renew_holes()
+	
+	on_hole_created.emit(new_hole)
+	
+# Clear all holes from the scene
+func clear_holes():
+	for child in get_children():
+		if (child is Hole):
+			child.free() ## I had to change queue.free() to free() because my spawn_new_hole was called 3 times instead of 2
+			
+		
+	
+	
+	
+	
+	
+	
+	
+	
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+	
