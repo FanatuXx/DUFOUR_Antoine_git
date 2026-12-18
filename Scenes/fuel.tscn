@@ -2,9 +2,21 @@
 
 [ext_resource type="Script" uid="uid://c0kluny78vbka" path="res://Scripts/fuel.gd" id="1_gp1vi"]
 [ext_resource type="Texture2D" uid="uid://omtb3efdf0f" path="res://Assets/Textures/fuel1.png" id="1_t1drh"]
+[ext_resource type="AudioStream" uid="uid://b7fvk54db54wx" path="res://Assets/Sounds/slurp1.mp3" id="3_7kkyi"]
+[ext_resource type="AudioStream" uid="uid://c804ignai7lgl" path="res://Assets/Sounds/slurp2.mp3" id="4_e08p2"]
+[ext_resource type="AudioStream" uid="uid://t70ulqnuvrm8" path="res://Assets/Sounds/slurp3.mp3" id="5_p22y7"]
+[ext_resource type="AudioStream" uid="uid://dkamhrisajtws" path="res://Assets/Sounds/slurp4.mp3" id="6_xcwj1"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_trln2"]
 radius = 33.01515
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_le2qr"]
+playback_mode = 1
+streams_count = 4
+stream_0/stream = ExtResource("3_7kkyi")
+stream_1/stream = ExtResource("4_e08p2")
+stream_2/stream = ExtResource("5_p22y7")
+stream_3/stream = ExtResource("6_xcwj1")
 
 [node name="Fuel" type="Area2D" unique_id=592171689]
 script = ExtResource("1_gp1vi")
@@ -17,5 +29,6 @@ texture = ExtResource("1_t1drh")
 shape = SubResource("CircleShape2D_trln2")
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=283035238]
+stream = SubResource("AudioStreamRandomizer_le2qr")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
