@@ -13,6 +13,7 @@ var direction: float = -1
 var rotation_direction: float = 0.0
 var screen: Rect2
 var is_alive: bool = true
+var game_is_launched: bool = false 
 
 
 ##BUILT-IN FUNCTIONS
@@ -21,13 +22,18 @@ func _ready() -> void:
 	
 
 func _process(delta: float) -> void:
-	speed += delta ## Make the character move faster over time
+	if (game_is_launched):
+		speed += delta ## Make the character move faster over time
 
 func _physics_process(delta: float) -> void:
 	if (is_alive):
 		velocity = transform.x * 1 * speed # Set velocity to make the character move right (x axis & 1), based on speed value
-		get_input() # Get input(s) pressed 
+		
+		if (game_is_launched):
+			get_input() # Get input(s) pressed 
+			
 		rotation += rotation_direction * rotation_speed * delta # Allow to change direction of the character, based on the the input (left or right) and rotation_speed value
+		
 		move_and_slide() # Move the body based on velocity
 
 		# When the character reaches the end of the screen, its position is set to the oppoiste side (top <-> down & left <-> right) 

@@ -8,9 +8,6 @@ size = Vector2(64, 45.714287)
 
 [node name="Character" type="CharacterBody2D" unique_id=355651796]
 script = ExtResource("1_lkv7d")
-speed = null
-rotation_speed = null
-margin = null
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1263432351]
 position = Vector2(0, 2.3841853e-06)
