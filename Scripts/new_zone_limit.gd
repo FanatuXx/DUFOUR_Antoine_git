@@ -6,19 +6,20 @@ signal on_character_entered(character: Node)
 
 
 ## CUSTOM FUNCTIONS
-func detect_out_of_screen(body: Node2D):
+func detect_character_out_of_screen(body: Node2D) -> void:
 	if (body is Character):
 		on_character_entered.emit()
 
+
 ## SIGNAL FUNCTIONS
 func _on_up_limit_body_entered(body: Node2D) -> void:
-	detect_out_of_screen(body)
+	detect_character_out_of_screen(body)
 
 func _on_left_limit_body_entered(body: Node2D) -> void:
-	detect_out_of_screen(body)
+	detect_character_out_of_screen(body)
 
 func _on_down_limit_body_entered(body: Node2D) -> void:
-	detect_out_of_screen(body)
+	detect_character_out_of_screen(body)
 
 func _on_right_limit_body_entered(body: Node2D) -> void:
-	detect_out_of_screen(body)
+	detect_character_out_of_screen(body)
