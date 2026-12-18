@@ -1,19 +1,21 @@
 [gd_scene format=3 uid="uid://bjbce58sv8cma"]
 
 [ext_resource type="Script" uid="uid://3hb2oo1diumo" path="res://Scripts/white_hole.gd" id="1_3vl4j"]
-[ext_resource type="Texture2D" uid="uid://d1nwf87jwfior" path="res://Assets/Textures/whiteholeOutline1.png" id="2_3vl4j"]
+[ext_resource type="Texture2D" uid="uid://bmwvoecpinyus" path="res://Assets/Textures/whitehole1.png" id="2_3vl4j"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_iixf4"]
+radius = 7.363574
 
 [node name="WhiteHole" type="Area2D" unique_id=1427066172]
-scale = Vector2(1.5, 1.5)
+scale = Vector2(2.2, 2.2)
 script = ExtResource("1_3vl4j")
+margin = 60.0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1024519425]
+scale = Vector2(0.12, 0.12)
+texture = ExtResource("2_3vl4j")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=998271544]
 shape = SubResource("CircleShape2D_iixf4")
-
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1024519425]
-scale = Vector2(0.1, 0.1)
-texture = ExtResource("2_3vl4j")
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=308361619]
