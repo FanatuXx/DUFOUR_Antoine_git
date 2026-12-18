@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://csb06udgp2vli"]
+
+[ext_resource type="Script" uid="uid://c0kluny78vbka" path="res://Scripts/fuel.gd" id="1_gp1vi"]
+[ext_resource type="Texture2D" uid="uid://omtb3efdf0f" path="res://Assets/Textures/fuel1.png" id="1_t1drh"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_trln2"]
+radius = 33.01515
+
+[node name="Fuel" type="Area2D" unique_id=592171689]
+script = ExtResource("1_gp1vi")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=383615002]
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("1_t1drh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1246675755]
+shape = SubResource("CircleShape2D_trln2")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=283035238]
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

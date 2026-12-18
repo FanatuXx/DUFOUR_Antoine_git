@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://px4i1e31qcfr"]
+
+[ext_resource type="Script" uid="uid://0g2g76xaid5e" path="res://Scripts/fuel_spawner.gd" id="1_a7lyo"]
+
+[node name="FuelSpawner" type="Marker2D" unique_id=1175691525]
+script = ExtResource("1_a7lyo")

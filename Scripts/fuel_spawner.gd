@@ -1,0 +1,62 @@
+extends Marker2D
+class_name FuelSpawner
+
+## The fuel spawner is in charge of spawning fuel when launching the game, but also when the character reach the side of the screen (to "fake" a new scene)
+
+## Scene elements
+@onready var new_zone_limit: NewZoneLimit = %NewZoneLimit
+@onready var hud: HUD = %HUD
+@onready var character: Character = %Character
+var margin: float = 30.0
+var top_margin: float = 100.0
+var screen: Rect2
+
+
+## Parameters 
+@export var fuels: Array[PackedScene]
+var game_is_launched: bool = false 
+
+
+## Signal
+signal on_fuel_created(new_hole: Hole)
+
+
+## BUILT-IN FUNCTIONS
+func _ready() -> void:
+	screen = get_viewport_rect()
+	connect_callbacks()
+	spawn_new_fuel(fuels.pick_random())
+	
+	
+## CUSTOM FUNCTIONS
+func connect_callbacks():
+	new_zone_limit.on_character_entered.connect(renew_fuel)
+	hud.request_start_game.connect(start_game)
+
+# Clear fuel & create a new one
+func renew_fuel():
+	clear_fuel()
+	spawn_new_fuel(fuels.pick_random())
+		
+# Spawn fuel in the main scene
+func spawn_new_fuel(scene_to_spawn: PackedScene):
+	if (game_is_launched):
+		var new_fuel: Fuel = scene_to_spawn.instantiate() as Fuel
+		if (not new_fuel):
+			print("Scene type not correct, should be: new_fuel")
+			return
+
+		if (new_fuel is Fuel):
+			add_child(new_fuel)
+		
+		new_fuel.global_position.x = randf_range(screen.position.x + margin, screen.end.x - margin)
+		
+		on_fuel_created.emit(new_fuel)
+	
+# Clear fuel from the scene
+func clear_fuel():
+	if (get_child(0) != null):
+		get_child(0).queue_free()
+			
+func start_game() -> void:
+	game_is_launched = true
