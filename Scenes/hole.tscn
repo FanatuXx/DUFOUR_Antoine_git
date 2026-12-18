@@ -1,17 +1,18 @@
 [gd_scene format=3 uid="uid://lvslfjrbmd7k"]
 
-[ext_resource type="Texture2D" uid="uid://dyrw7nv02c5om" path="res://Assets/Textures/Cercle_blanc_avec_bordure_noire.svg.webp" id="1_6q2k0"]
 [ext_resource type="Script" uid="uid://by1byh76u3jvs" path="res://Scripts/hole.gd" id="1_i6jlm"]
+[ext_resource type="Texture2D" uid="uid://xb6hop0jl8n4" path="res://Assets/Textures/blackhole1.png" id="2_i6jlm"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_rhq41"]
 radius = 25.0
 
 [node name="Hole" type="Area2D" unique_id=1195284440]
 script = ExtResource("1_i6jlm")
+margin = 60.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=530395006]
 scale = Vector2(0.1, 0.1)
-texture = ExtResource("1_6q2k0")
+texture = ExtResource("2_i6jlm")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1649323390]
 shape = SubResource("CircleShape2D_rhq41")

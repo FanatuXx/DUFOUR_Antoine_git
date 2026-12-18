@@ -11,7 +11,11 @@ class_name HoleSpawner
 ## Parameters 
 @export var black_holes: Array[PackedScene]
 @export var white_holes: Array[PackedScene]
-@export var distance: float = 0.0
+@export var distance_from_: float = 0.0
+
+## Runtime
+var distance_between_holes: float
+var white_hole_is_closer: bool = false
 var game_is_launched: bool = false 
 
 
@@ -57,13 +61,21 @@ func spawn_new_hole(scene_to_spawn: PackedScene):
 	if (game_is_launched == false):
 		if (new_hole is BlackHole):
 			new_hole.global_position.y = character.position.y
+			
+		if (new_hole is WhiteHole):
+			if (get_child(0).global_position.y > 324):
+				new_hole.position.y = get_child(0).position.y - randf_range(margin * 2, margin * 4)
+			else:
+				new_hole.position.y = get_child(0).position.y + randf_range(margin * 2, margin * 4)
+				
 	else:
 		new_hole.global_position.y = randf_range(screen.position.y + top_margin, screen.end.y - margin)
 		
-	
+		
 	if (get_child_count() > 1):
-		distance = get_child(0).position.distance_to(get_child(1).position)
-		if (distance < 400):
+		distance_between_holes = get_child(0).position.distance_to(get_child(1).position)
+			
+		if (distance_between_holes < 400):
 			renew_holes()
 			return 
 	
