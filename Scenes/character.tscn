@@ -1,18 +1,22 @@
 [gd_scene format=3 uid="uid://b6o6nqmfor5q0"]
 
 [ext_resource type="Script" uid="uid://buu4ub4s84s4l" path="res://Scripts/character.gd" id="1_lkv7d"]
+[ext_resource type="Texture2D" uid="uid://ceiemwvvxpiyp" path="res://Assets/Textures/spaceship.png" id="2_ushfy"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0e26l"]
-size = Vector2(64, 64)
-
-[sub_resource type="DrawableTexture2D" id="DrawableTexture2D_6ybav"]
+size = Vector2(64, 45.714287)
 
 [node name="Character" type="CharacterBody2D" unique_id=355651796]
-scale = Vector2(0.7, 0.7)
 script = ExtResource("1_lkv7d")
+speed = null
+rotation_speed = null
+margin = null
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1263432351]
+position = Vector2(0, 2.3841853e-06)
+scale = Vector2(0.9999998, 0.9999998)
 shape = SubResource("RectangleShape2D_0e26l")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1537533541]
-texture = SubResource("DrawableTexture2D_6ybav")
+scale = Vector2(0.13, 0.13)
+texture = ExtResource("2_ushfy")
