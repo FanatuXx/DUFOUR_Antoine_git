@@ -5,11 +5,14 @@ class_name HoleSpawner
 
 ## Scene elements
 @onready var new_zone_limit: NewZoneLimit = %NewZoneLimit
+@onready var hud: HUD = %HUD
+@onready var character: Character = %Character
 
 ## Parameters 
 @export var black_holes: Array[PackedScene]
 @export var white_holes: Array[PackedScene]
 @export var distance: float = 0.0
+var game_is_launched: bool = false 
 
 
 ## Signal
@@ -26,6 +29,7 @@ func _ready() -> void:
 ## CUSTOM FUNCTIONS
 func connect_callbacks():
 	new_zone_limit.on_character_entered.connect(renew_holes.call_deferred)
+	hud.request_start_game.connect(start_game)
 
 # Clear black & whites holes & create new ones
 func renew_holes():
@@ -46,14 +50,22 @@ func spawn_new_hole(scene_to_spawn: PackedScene):
 		add_child(new_hole)
 
 	var margin := new_hole.margin 
+	var top_margin := new_hole.top_margin
 	
 	new_hole.global_position.x = randf_range(screen.position.x + margin, screen.end.x - margin)
-	new_hole.global_position.y = randf_range(screen.position.y + margin, screen.end.y - margin)
+	
+	if (game_is_launched == false):
+		if (new_hole is BlackHole):
+			new_hole.global_position.y = character.position.y
+	else:
+		new_hole.global_position.y = randf_range(screen.position.y + top_margin, screen.end.y - margin)
+		
 	
 	if (get_child_count() > 1):
 		distance = get_child(0).position.distance_to(get_child(1).position)
 		if (distance < 400):
 			renew_holes()
+			return 
 	
 	on_hole_created.emit(new_hole)
 	
@@ -63,15 +75,5 @@ func clear_holes():
 		if (child is Hole):
 			child.free() ## I had to change queue.free() to free() because my spawn_new_hole was called 3 times instead of 2
 			
-		
-	
-	
-	
-	
-	
-	
-	
-	
-
-
-	
+func start_game() -> void:
+	game_is_launched = true
