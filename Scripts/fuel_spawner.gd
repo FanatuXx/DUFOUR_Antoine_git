@@ -25,12 +25,11 @@ signal on_fuel_created(new_hole: Hole)
 func _ready() -> void:
 	screen = get_viewport_rect()
 	connect_callbacks()
-	spawn_new_fuel(fuels.pick_random())
-	
+
 	
 ## CUSTOM FUNCTIONS
 func connect_callbacks():
-	new_zone_limit.on_character_entered.connect(renew_fuel)
+	new_zone_limit.on_character_entered.connect(renew_fuel.call_deferred)
 	hud.request_start_game.connect(start_game)
 
 # Clear fuel & create a new one
@@ -55,8 +54,9 @@ func spawn_new_fuel(scene_to_spawn: PackedScene):
 	
 # Clear fuel from the scene
 func clear_fuel():
-	if (get_child(0) != null):
+	if (game_is_launched && get_child_count() > 0):
 		get_child(0).queue_free()
 			
 func start_game() -> void:
 	game_is_launched = true
+	spawn_new_fuel(fuels.pick_random())

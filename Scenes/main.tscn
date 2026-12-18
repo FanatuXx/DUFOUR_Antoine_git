@@ -17,6 +17,8 @@
 [ext_resource type="PackedScene" uid="uid://csb06udgp2vli" path="res://Scenes/fuel.tscn" id="15_h1bgf"]
 [ext_resource type="PackedScene" uid="uid://bwiju4sr45njb" path="res://Scenes/fuel2.tscn" id="16_b3802"]
 [ext_resource type="PackedScene" uid="uid://bmqc51bkb6qdx" path="res://Scenes/fuel3.tscn" id="17_fevyy"]
+[ext_resource type="AudioStream" uid="uid://cd4jgf7wegmd3" path="res://Assets/Sounds/fronbondi_skegs-amb-settle-cecil-calming-dnb-styled-ambient-seamless-looping-track-594675.mp3" id="18_b3802"]
+[ext_resource type="AudioStream" uid="uid://cvkx8j5xhfv22" path="res://Assets/Sounds/kuzu420-game-over-284367.mp3" id="19_fevyy"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_21xkr"]
 size = Vector2(1152, 15)
@@ -94,8 +96,17 @@ position = Vector2(576, -20)
 position = Vector2(576, 662)
 
 [node name="FuelSpawner" parent="." unique_id=1175691525 instance=ExtResource("14_jkdf5")]
+unique_name_in_owner = true
 position = Vector2(576, 324)
 fuels = Array[PackedScene]([ExtResource("15_h1bgf"), ExtResource("16_b3802"), ExtResource("17_fevyy")])
+
+[node name="AudioStreamPlaying" type="AudioStreamPlayer2D" parent="." unique_id=1553930872]
+stream = ExtResource("18_b3802")
+volume_db = -5.0
+autoplay = true
+
+[node name="AudioStreamGameOver" type="AudioStreamPlayer2D" parent="." unique_id=673571581]
+stream = ExtResource("19_fevyy")
 
 [connection signal="area_entered" from="NewZoneLimit/UpLimit" to="NewZoneLimit" method="_on_up_limit_area_entered"]
 [connection signal="body_entered" from="NewZoneLimit/UpLimit" to="NewZoneLimit" method="_on_up_limit_body_entered"]

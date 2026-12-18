@@ -49,11 +49,9 @@ func move_meteorite(delta: float):
 func set_random_diagonal_direction():
 	var half_spread: float = deg_to_rad(spread_angle)
 	if (spawner.position.y < screen.position.y):
-		print("from spawner up")
 		fall_direction = Vector2.DOWN.rotated(randf_range(-half_spread, half_spread))
 		rotation = Vector2.DOWN.angle_to(fall_direction)
 	elif (spawner.position.y > screen.end.y):
-		print("from spawner down")
 		fall_direction = Vector2.UP.rotated(randf_range(-half_spread, half_spread))
 		rotation = Vector2.UP.angle_to(fall_direction) + 135
 		
@@ -65,8 +63,8 @@ func auto_destroy_after_lifespan():
 ## SIGNAL FUNCTIONS
 func _on_body_entered(body: Node2D) -> void:
 	if (body is Character):
-		on_collision_with_character_entered.emit()
 		on_collision()
+		on_collision_with_character_entered.emit()
 		
 	
 	

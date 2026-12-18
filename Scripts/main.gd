@@ -13,6 +13,8 @@ const MAX_FUEL: float = 100.0
 @onready var meteorite_spawner_2: MeteoriteSpawner = $MeteoriteSpawner2
 @onready var fuel_spawner: FuelSpawner = $FuelSpawner
 @onready var new_zone_limit: NewZoneLimit = %NewZoneLimit
+@onready var audio_stream_playing: AudioStreamPlayer2D = $AudioStreamPlaying
+@onready var audio_stream_game_over: AudioStreamPlayer2D = $AudioStreamGameOver
 
 ## Parameters
 var black_hole: BlackHole 
@@ -79,11 +81,17 @@ func on_character_entered_fuel():
 
 func start_game():
 	init_variables()
+	
+	if(games_played > 0):
+		hole_spawner.renew_holes()
+		
 	fuel_spawner.clear_fuel()
 	meteorite_spawner.start_spawning()
 	meteorite_spawner_2.start_spawning()
+	hole_spawner.game_is_launched = true
 	fuel_spawner.game_is_launched = true
 	game_is_launched = true
+	character.game_is_launched = true
 	character.speed = 100.0
 	character.visible = true
 	character.is_alive = true
@@ -91,15 +99,25 @@ func start_game():
 	if (games_played > 0):
 		character.position = character_starting_point
 		character.rotation = 0.0
+	
+	if (audio_stream_game_over.playing == true):
+		audio_stream_game_over.stop()
+		
+	if (audio_stream_playing.playing == false):
+		audio_stream_playing.play()
 
 func trigger_game_over():
 	meteorite_spawner.clear_and_stop()
 	meteorite_spawner_2.clear_and_stop()
+	hole_spawner.game_is_launched = false
 	set_game_over_reason()
 	hud.on_game_over()
 	character.is_alive = false
 	character.visible = false
 	games_played += 1
+	
+	audio_stream_playing.stop()
+	audio_stream_game_over.play()
 	
 func init_variables():
 	life_nb = MAX_LIFE

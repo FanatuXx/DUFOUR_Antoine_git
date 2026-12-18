@@ -12,5 +12,8 @@ signal on_character_entered_fuel()
 ## SIGNAL FUNCTIONS
 func _on_body_entered(body: Node2D) -> void:
 	if (body is Character):
-		on_character_entered_fuel.emit()
+		audio_stream_player_2d.play()
+		visible = false
+		await audio_stream_player_2d.finished
 		queue_free()
+		on_character_entered_fuel.emit()
