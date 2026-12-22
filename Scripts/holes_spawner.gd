@@ -17,6 +17,9 @@ class_name HoleSpawner
 var distance_between_holes: float
 var white_hole_is_closer: bool = false
 var game_is_launched: bool = false 
+var screen: Rect2 
+var mid_screen_x: float
+var mid_screen_y: float
 
 
 ## Signal
@@ -26,6 +29,9 @@ signal on_hole_created(new_hole: Hole)
 ## BUILT-IN FUNCTIONS
 func _ready() -> void:
 	connect_callbacks()
+	screen = get_viewport_rect()
+	mid_screen_x = screen.end.x / 2
+	mid_screen_y = screen.end.y / 2
 	spawn_new_hole(black_holes.pick_random())
 	spawn_new_hole(white_holes.pick_random())
 	
@@ -43,9 +49,8 @@ func renew_holes():
 		
 # Create either a black or a white hole, and execute renew_holes if the distance between them is too short
 func spawn_new_hole(scene_to_spawn: PackedScene):
-	var screen: Rect2 = get_viewport_rect()
-	
 	var new_hole: Hole = scene_to_spawn.instantiate() as Hole
+	
 	if (not new_hole):
 		print("Scene type not correct, should be: new_hole")
 		return
@@ -56,9 +61,9 @@ func spawn_new_hole(scene_to_spawn: PackedScene):
 	var margin := new_hole.margin 
 	var top_margin := new_hole.top_margin
 	
-	new_hole.global_position.x = randf_range(screen.position.x + margin, screen.end.x - margin)
-	
 	if (game_is_launched == false):
+		new_hole.global_position.x = randf_range(screen.position.x + margin, screen.end.x - margin)
+		
 		if (new_hole is BlackHole):
 			new_hole.global_position.y = character.position.y
 			
@@ -67,10 +72,42 @@ func spawn_new_hole(scene_to_spawn: PackedScene):
 				new_hole.position.y = get_child(0).position.y - randf_range(margin * 2, margin * 4)
 			else:
 				new_hole.position.y = get_child(0).position.y + randf_range(margin * 2, margin * 4)
-				
-	else:
-		new_hole.global_position.y = randf_range(screen.position.y + top_margin, screen.end.y - margin)
-		
+	
+	else :			
+		# During runtime, set holes based on character position just before teleporting it 
+		# to be sure the black hole would always be next to character when changing screen, and the white hole far away
+		match character.character_position_on_screen:
+			character.PartOfScreen.TOP_LEFT:
+				if (new_hole is BlackHole):
+					new_hole.global_position.x = randf_range(mid_screen_x, screen.end.x - margin)	
+					new_hole.global_position.y = randf_range(mid_screen_y, screen.end.y - margin)
+				if (new_hole is WhiteHole):
+					new_hole.global_position.x = randf_range(screen.position.x + margin, mid_screen_x)	
+					new_hole.global_position.y = randf_range(screen.position.y + top_margin, mid_screen_y)
+
+			character.PartOfScreen.TOP_RIGHT:
+				if (new_hole is BlackHole):
+					new_hole.global_position.x = randf_range(screen.position.x + margin, mid_screen_x)	
+					new_hole.global_position.y = randf_range(mid_screen_y, screen.end.y - margin)
+				if (new_hole is WhiteHole):
+					new_hole.global_position.x = randf_range(mid_screen_x, screen.end.x - margin)	
+					new_hole.global_position.y = randf_range(screen.position.y + top_margin, mid_screen_y)
+					
+			character.PartOfScreen.BOTTOM_LEFT:
+				if (new_hole is BlackHole):
+					new_hole.global_position.x = randf_range(mid_screen_x, screen.end.x - margin)	
+					new_hole.global_position.y = randf_range(screen.position.y + top_margin, mid_screen_y)
+				if (new_hole is WhiteHole):
+					new_hole.global_position.x = randf_range(screen.position.x + margin, mid_screen_x)	
+					new_hole.global_position.y = randf_range(mid_screen_y, screen.end.y - margin)
+					
+			character.PartOfScreen.BOTTOM_RIGHT:
+				if (new_hole is BlackHole):
+					new_hole.global_position.x = randf_range(screen.position.x + margin, mid_screen_x)	
+					new_hole.global_position.y = randf_range(screen.position.y + top_margin, mid_screen_y)
+				if (new_hole is WhiteHole):
+					new_hole.global_position.x = randf_range(mid_screen_x, screen.end.x - margin)	
+					new_hole.global_position.y = randf_range(mid_screen_y, screen.end.y - margin)
 		
 	if (get_child_count() > 1):
 		distance_between_holes = get_child(0).position.distance_to(get_child(1).position)
