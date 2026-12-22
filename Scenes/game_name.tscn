@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://csw2q1yj2h2qg"]
+
+[ext_resource type="Script" uid="uid://b1vvy31lhgs33" path="res://Scripts/game_name.gd" id="1_nexmy"]
+[ext_resource type="FontFile" uid="uid://dxm4yhomov6bv" path="res://Assets/Fonts/DrawKidsRegular-9M34j.ttf" id="1_truwu"]
+
+[node name="GameName" type="CanvasLayer" unique_id=1873689962]
+script = ExtResource("1_nexmy")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1169311427]
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0, 0, 0, 1)
+
+[node name="LabelGameName" type="Label" parent="." unique_id=459143883]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -260.0
+offset_top = -93.5
+offset_right = 260.0
+offset_bottom = 33.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_truwu")
+theme_override_font_sizes/font_size = 100
+text = "OUT OF FUEL"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LabelFull" type="Label" parent="." unique_id=656164348]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 58.0
+offset_top = 17.0
+offset_right = 261.0
+offset_bottom = 119.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.827451, 0, 0.03529412, 1)
+theme_override_fonts/font = ExtResource("1_truwu")
+theme_override_font_sizes/font_size = 80
+text = "FULL !"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LabelStrike" type="Label" parent="." unique_id=1594896905]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 29.0
+offset_top = -104.0
+offset_right = 244.0
+offset_bottom = 23.0
+grow_horizontal = 2
+grow_vertical = 2
+rotation = -0.17453292
+theme_override_colors/font_color = Color(0.8269765, 0, 0.03710515, 1)
+theme_override_fonts/font = ExtResource("1_truwu")
+theme_override_font_sizes/font_size = 100
+text = "____"
+horizontal_alignment = 1
+vertical_alignment = 1

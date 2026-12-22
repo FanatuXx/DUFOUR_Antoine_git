@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="DUFOUR_Antoine_project"
-run/main_scene="uid://6mlov4kkixsw"
+run/main_scene="uid://bwkyq1js7f8nh"
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://icon.svg"
 
