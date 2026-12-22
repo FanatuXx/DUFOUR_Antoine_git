@@ -55,8 +55,9 @@ func spawn_new_fuel(scene_to_spawn: PackedScene):
 # Clear fuel from the scene
 func clear_fuel():
 	if (game_is_launched && get_child_count() > 0):
-		get_child(0).queue_free()
+		for child in get_children():
+			child.queue_free()
 			
 func start_game() -> void:
 	game_is_launched = true
-	spawn_new_fuel(fuels.pick_random())
+	renew_fuel()

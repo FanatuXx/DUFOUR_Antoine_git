@@ -85,11 +85,9 @@ func start_game():
 	if(games_played > 0):
 		hole_spawner.renew_holes()
 		
-	fuel_spawner.clear_fuel()
 	meteorite_spawner.start_spawning()
 	meteorite_spawner_2.start_spawning()
 	hole_spawner.game_is_launched = true
-	fuel_spawner.game_is_launched = true
 	game_is_launched = true
 	character.game_is_launched = true
 	character.speed = 100.0
