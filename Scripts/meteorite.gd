@@ -4,13 +4,15 @@ class_name Meteorite
 ## Scene elements
 @onready var audio_stream_player_2d: AudioStreamPlayer2D = $AudioStreamPlayer2D
 @onready var sprite_2d: Sprite2D = $Sprite2D
-@export_range(0.0, 45.0, 0.5, "degrees") var spread_angle: float = 30.0 # degrees
 
 
 ## Parameters
+@export_range(0.0, 45.0, 0.5, "degrees") var spread_angle: float = 30.0 # degrees
 @export var speed: float = 100.0
 @export var margin: float = 30.0
 @export var score: int = 10
+
+## Runtime
 var spawner: MeteoriteSpawner
 var screen: Rect2
 var lifespan: float = 10.0
@@ -29,7 +31,6 @@ func _ready() -> void:
 	spawner = get_parent()
 	set_random_diagonal_direction()
 	auto_destroy_after_lifespan()
-	
 	
 func _physics_process(delta: float) -> void:
 	move_meteorite(delta)

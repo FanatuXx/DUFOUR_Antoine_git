@@ -40,7 +40,7 @@ func _ready() -> void:
 		
 func _process(delta: float) -> void:
 	if (game_is_launched == true && character.is_alive):
-		fuel -= delta*3
+		fuel -= 4 * delta 
 	
 	
 ## CUSTOM FUNCTIONS
@@ -90,7 +90,7 @@ func start_game():
 	hole_spawner.game_is_launched = true
 	game_is_launched = true
 	character.game_is_launched = true
-	character.speed = 100.0
+	character.speed = 150.0
 	character.visible = true
 	character.is_alive = true
 	
