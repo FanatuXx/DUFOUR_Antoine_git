@@ -5,7 +5,6 @@ class_name Meteorite
 @onready var audio_stream_player_2d: AudioStreamPlayer2D = $AudioStreamPlayer2D
 @onready var sprite_2d: Sprite2D = $Sprite2D
 
-
 ## Parameters
 @export_range(0.0, 45.0, 0.5, "degrees") var spread_angle: float = 30.0 # degrees
 @export var speed: float = 100.0
@@ -16,13 +15,10 @@ class_name Meteorite
 var spawner: MeteoriteSpawner
 var screen: Rect2
 var lifespan: float = 10.0
+var fall_direction: Vector2
 
 ## Signal
 signal on_collision_with_character_entered()
-
-
-##Runtime
-var fall_direction: Vector2
 
 
 ##BUILT-IN FUNCTIONS
@@ -37,17 +33,17 @@ func _physics_process(delta: float) -> void:
 	
 
 ## CUSTOM FUNCTIONS
-func on_collision():
+func on_collision() -> void:
 	audio_stream_player_2d.play()
 	set_physics_process(false)
 	visible = false
 	await audio_stream_player_2d.finished
 	queue_free()
 
-func move_meteorite(delta: float):
+func move_meteorite(delta: float) -> void:
 	global_position += speed * delta * fall_direction
 	
-func set_random_diagonal_direction():
+func set_random_diagonal_direction() -> void:
 	var half_spread: float = deg_to_rad(spread_angle)
 	if (spawner.position.y < screen.position.y):
 		fall_direction = Vector2.DOWN.rotated(randf_range(-half_spread, half_spread))
@@ -56,7 +52,7 @@ func set_random_diagonal_direction():
 		fall_direction = Vector2.UP.rotated(randf_range(-half_spread, half_spread))
 		rotation = Vector2.UP.angle_to(fall_direction) + 135
 		
-func auto_destroy_after_lifespan():
+func auto_destroy_after_lifespan() -> void:
 	await get_tree().create_timer(lifespan).timeout
 	queue_free()
 	

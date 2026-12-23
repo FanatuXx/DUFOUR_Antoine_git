@@ -16,14 +16,13 @@ const MAX_FUEL: float = 100.0
 @onready var audio_stream_playing: AudioStreamPlayer2D = $AudioStreamPlaying
 @onready var audio_stream_game_over: AudioStreamPlayer2D = $AudioStreamGameOver
 
-## Parameters
+## Runtime
 var black_hole: BlackHole 
 var white_hole: WhiteHole
 var game_is_launched: bool = false
 var character_starting_point: Vector2 = Vector2(193.0, 543.0)
 var games_played: int = 0
-
-## Runtime		
+	
 var life_nb: int = 3:
 	set = set_life
 	
@@ -68,7 +67,7 @@ func on_hole_created(new_hole: Hole) -> void:
 func on_meteorite_created(meteorite: Meteorite) -> void:
 	meteorite.on_collision_with_character_entered.connect(on_character_entered_meteorite)
 	
-func on_character_entered_meteorite():
+func on_character_entered_meteorite() -> void:
 	life_nb -= 1
 	if (life_nb == 0):
 		trigger_game_over()
@@ -76,10 +75,10 @@ func on_character_entered_meteorite():
 func on_fuel_created(fuel_scene: Fuel) -> void:
 	fuel_scene.on_character_entered_fuel.connect(on_character_entered_fuel)
 	
-func on_character_entered_fuel():
+func on_character_entered_fuel() -> void:
 	fuel += 20
 
-func start_game():
+func start_game() -> void:
 	init_variables()
 	
 	if(games_played > 0):
@@ -104,7 +103,7 @@ func start_game():
 	if (audio_stream_playing.playing == false):
 		audio_stream_playing.play()
 
-func trigger_game_over():
+func trigger_game_over() -> void:
 	meteorite_spawner.clear_and_stop()
 	meteorite_spawner_2.clear_and_stop()
 	hole_spawner.game_is_launched = false
@@ -117,25 +116,25 @@ func trigger_game_over():
 	audio_stream_playing.stop()
 	audio_stream_game_over.play()
 	
-func init_variables():
+func init_variables() -> void:
 	life_nb = MAX_LIFE
 	fuel = MAX_FUEL
 
-func set_life(value: int):
+func set_life(value: int) -> void:
 	life_nb = value
 	if (hud):
 		hud.update_life(value, MAX_LIFE)
 	if (value <= 0):
 		trigger_game_over()
 		
-func set_fuel(value: float):
+func set_fuel(value: float) -> void:
 	fuel = min(value, MAX_FUEL)
 	if (hud):
 		hud.update_fuel(value)
 	if (value <= 0):
 		trigger_game_over()
 
-func set_game_over_reason():
+func set_game_over_reason() -> void:
 	if (fuel <= 0):
 		hud.update_game_over_reason("you ran out of fuel... idiot")
 	elif (life_nb == 0):

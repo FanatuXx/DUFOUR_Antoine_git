@@ -37,18 +37,18 @@ func _ready() -> void:
 	
 	
 ## CUSTOM FUNCTIONS
-func connect_callbacks():
+func connect_callbacks() -> void:
 	new_zone_limit.on_character_entered.connect(renew_holes.call_deferred)
 	hud.request_start_game.connect(start_game)
 
 # Clear black & whites holes & create new ones
-func renew_holes():
+func renew_holes() -> void:
 	clear_holes()
 	spawn_new_hole(black_holes.pick_random())
 	spawn_new_hole(white_holes.pick_random())
 		
 # Create either a black or a white hole, and execute renew_holes if the distance between them is too short
-func spawn_new_hole(scene_to_spawn: PackedScene):
+func spawn_new_hole(scene_to_spawn: PackedScene) -> void:
 	var new_hole: Hole = scene_to_spawn.instantiate() as Hole
 	
 	if (not new_hole):
@@ -119,7 +119,7 @@ func spawn_new_hole(scene_to_spawn: PackedScene):
 	on_hole_created.emit(new_hole)
 	
 # Clear all holes from the scene
-func clear_holes():
+func clear_holes() -> void:
 	for child in get_children():
 		if (child is Hole):
 			child.free() ## I had to change queue.free() to free() because my spawn_new_hole was called 3 times instead of 2

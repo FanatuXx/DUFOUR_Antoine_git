@@ -29,13 +29,10 @@ func _ready() -> void:
 	mid_screen_x = screen.end.x / 2
 	mid_screen_y = screen.end.y / 2
 	
-
 func _process(delta: float) -> void:
 	if (game_is_launched):
 		speed += delta # Make the character move faster over time
 		
-	
-
 func _physics_process(delta: float) -> void:
 	if (is_alive):
 		velocity = transform.x * 1 * speed # Set velocity to make the character move right (x axis & 1), based on speed value

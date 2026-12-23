@@ -7,14 +7,17 @@ class_name FuelSpawner
 @onready var new_zone_limit: NewZoneLimit = %NewZoneLimit
 @onready var hud: HUD = %HUD
 @onready var character: Character = %Character
-var margin: float = 30.0
-var top_margin: float = 100.0
-var screen: Rect2
 
 
 ## Parameters 
 @export var fuels: Array[PackedScene]
+
+
+## Runtime
 var game_is_launched: bool = false 
+var margin: float = 30.0
+var top_margin: float = 100.0
+var screen: Rect2
 
 
 ## Signal
@@ -28,17 +31,17 @@ func _ready() -> void:
 
 	
 ## CUSTOM FUNCTIONS
-func connect_callbacks():
+func connect_callbacks() -> void:
 	new_zone_limit.on_character_entered.connect(renew_fuel.call_deferred)
 	hud.request_start_game.connect(start_game)
 
 # Clear fuel & create a new one
-func renew_fuel():
+func renew_fuel() -> void:
 	clear_fuel()
 	spawn_new_fuel(fuels.pick_random())
 		
 # Spawn fuel in the main scene
-func spawn_new_fuel(scene_to_spawn: PackedScene):
+func spawn_new_fuel(scene_to_spawn: PackedScene) -> void:
 	if (game_is_launched):
 		var new_fuel: Fuel = scene_to_spawn.instantiate() as Fuel
 		if (not new_fuel):
@@ -53,7 +56,7 @@ func spawn_new_fuel(scene_to_spawn: PackedScene):
 		on_fuel_created.emit(new_fuel)
 	
 # Clear fuel from the scene
-func clear_fuel():
+func clear_fuel() -> void:
 	if (game_is_launched && get_child_count() > 0):
 		for child in get_children():
 			child.queue_free()

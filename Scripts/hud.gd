@@ -14,7 +14,7 @@ class_name HUD
 @onready var label_reason: Label = %LabelReason
 
 
-## Parameters
+## Runtime
 var seconds: int = 0
 var minutes: int = 0
 var time_start: int = 0
@@ -36,7 +36,7 @@ func _process(delta: float) -> void:
 	update_timer()
 
 ## CUSTOM FUNCTIONS
-func update_timer():
+func update_timer() -> void:
 	if (minutes < 10):
 		if(seconds < 10):
 			label_timer.text = "TIMER: 0%d:0%d" %[minutes, seconds]
@@ -48,13 +48,13 @@ func update_timer():
 		else:
 			label_timer.text = "TIMER: %d:%d" %[minutes, seconds]
 	
-func update_life(new_life: int, max_lives: int = 3):
+func update_life(new_life: int, max_lives: int = 3) -> void:
 	label_lives.text = "LIVES: %d/%d" %[new_life, max_lives]
 	
-func update_fuel(new_fuel: float):
+func update_fuel(new_fuel: float) -> void:
 	progress_bar_fuel.value = clampf(new_fuel, 0, 100)
 	
-func update_game_over_reason(reason: String):
+func update_game_over_reason(reason: String) -> void:
 	label_reason.text = reason
 
 func _on_button_start_pressed() -> void:
@@ -65,7 +65,7 @@ func _on_button_start_pressed() -> void:
 	show_in_game_hud()
 	time_start = Time.get_unix_time_from_system()
 	
-func on_game_over():
+func on_game_over() -> void:
 	button_start.text = "Restart"
 	button_start.visible = true
 	button_credits.visible = true

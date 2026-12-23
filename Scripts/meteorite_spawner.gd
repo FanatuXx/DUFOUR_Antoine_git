@@ -15,7 +15,7 @@ signal on_meteorite_created(new_meteorite: Meteorite)
 
 
 ## CUSTOM FUNCTIONS 
-func spawn_one_meteorite(scene_to_spawn: PackedScene):
+func spawn_one_meteorite(scene_to_spawn: PackedScene)-> void:
 	var new_meteorite: Meteorite = scene_to_spawn.instantiate() as Meteorite
 	if (not new_meteorite):
 		print("Incorrect scene type")
@@ -32,18 +32,18 @@ func spawn_one_meteorite(scene_to_spawn: PackedScene):
 	
 	on_meteorite_created.emit(new_meteorite)
 
-func start_spawning():
+func start_spawning()-> void:
 	spawn_timer.start()
 
-func stop_timer():
+func stop_timer()-> void:
 	spawn_timer.stop()
 	
-func clear_drops():
+func clear_drops() -> void:
 	for child in get_children():
 		if (child is Meteorite):
 			child.queue_free()
 
-func clear_and_stop():
+func clear_and_stop() -> void:
 	clear_drops()
 	stop_timer()
 	
