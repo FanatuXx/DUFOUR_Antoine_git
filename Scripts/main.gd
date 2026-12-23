@@ -1,4 +1,5 @@
 extends Node
+class_name Main
 
 ## Main game script
 
@@ -15,6 +16,11 @@ const MAX_FUEL: float = 100.0
 @onready var new_zone_limit: NewZoneLimit = %NewZoneLimit
 @onready var audio_stream_playing: AudioStreamPlayer2D = $AudioStreamPlaying
 @onready var audio_stream_game_over: AudioStreamPlayer2D = $AudioStreamGameOver
+@onready var top_limit: Area2D = %TopLimit
+@onready var left_limit: Area2D = %LeftLimit
+@onready var bottom_limit: Area2D = %BottomLimit
+@onready var right_limit: Area2D = %RightLimit
+
 
 ## Runtime
 var black_hole: BlackHole 
@@ -22,6 +28,11 @@ var white_hole: WhiteHole
 var game_is_launched: bool = false
 var character_starting_point: Vector2 = Vector2(193.0, 543.0)
 var games_played: int = 0
+var screen: Rect2
+var mid_screen_x: float
+var mid_screen_y: float
+var margin: float = 30.0
+
 	
 var life_nb: int = 3:
 	set = set_life
@@ -45,6 +56,7 @@ func _process(delta: float) -> void:
 ## CUSTOM FUNCTIONS
 # Connect to signal events
 func connect_callbacks() -> void:
+	get_tree().root.size_changed.connect(on_viewport_size_changed)
 	hole_spawner.on_hole_created.connect(on_hole_created)
 	meteorite_spawner.on_meteorite_created.connect(on_meteorite_created)
 	meteorite_spawner_2.on_meteorite_created.connect(on_meteorite_created)
@@ -139,3 +151,19 @@ func set_game_over_reason() -> void:
 		hud.update_game_over_reason("you ran out of fuel... idiot")
 	elif (life_nb == 0):
 		hud.update_game_over_reason("you shouldn't kiss asteroids, you know...")
+		
+func on_viewport_size_changed() -> void:
+	await get_tree().process_frame # Wait next frame to be sure the new values had been set in character 
+	set_viewport_size_based_variables()
+	set_out_of_screen_areas_position()
+	
+func set_viewport_size_based_variables() -> void:
+	screen = character.screen
+	mid_screen_x = character.mid_screen_x
+	mid_screen_y = character.mid_screen_y
+	
+func set_out_of_screen_areas_position():
+	top_limit.position = Vector2(mid_screen_x, screen.position.y - margin)
+	left_limit.position = Vector2(screen.position.x - margin, mid_screen_y)
+	bottom_limit.position = Vector2(mid_screen_x, screen.end.y + margin)
+	right_limit.position = Vector2(screen.end.x + margin, mid_screen_y)
