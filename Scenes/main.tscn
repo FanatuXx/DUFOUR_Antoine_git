@@ -43,12 +43,6 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("2_6iyac")
 
-[node name="Background" type="Sprite2D" parent="." unique_id=263061767]
-visible = false
-position = Vector2(573, 322.99997)
-scale = Vector2(1.2666667, 1.3296295)
-texture = ExtResource("2_6iyac")
-
 [node name="Character" parent="." unique_id=355651796 instance=ExtResource("2_bo1nx")]
 unique_name_in_owner = true
 position = Vector2(193.00009, 543)
@@ -66,11 +60,11 @@ white_holes = Array[PackedScene]([ExtResource("5_kry3j"), ExtResource("9_jkdf5")
 unique_name_in_owner = true
 script = ExtResource("7_6bp64")
 
-[node name="UpLimit" type="Area2D" parent="NewZoneLimit" unique_id=986367701]
+[node name="TopLimit" type="Area2D" parent="NewZoneLimit" unique_id=986367701]
 unique_name_in_owner = true
 position = Vector2(576, -40)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="NewZoneLimit/UpLimit" unique_id=1921201813]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NewZoneLimit/TopLimit" unique_id=1921201813]
 position = Vector2(0, 2.5)
 shape = SubResource("RectangleShape2D_21xkr")
 
@@ -81,11 +75,11 @@ position = Vector2(-40, 324)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="NewZoneLimit/LeftLimit" unique_id=149137458]
 shape = SubResource("RectangleShape2D_6bp64")
 
-[node name="DownLimit" type="Area2D" parent="NewZoneLimit" unique_id=14022093]
+[node name="BottomLimit" type="Area2D" parent="NewZoneLimit" unique_id=14022093]
 unique_name_in_owner = true
 position = Vector2(576, 688)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="NewZoneLimit/DownLimit" unique_id=1549098208]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NewZoneLimit/BottomLimit" unique_id=1549098208]
 shape = SubResource("RectangleShape2D_344ge")
 
 [node name="RightLimit" type="Area2D" parent="NewZoneLimit" unique_id=1600785001]
@@ -117,11 +111,7 @@ autoplay = true
 [node name="AudioStreamGameOver" type="AudioStreamPlayer2D" parent="." unique_id=673571581]
 stream = ExtResource("19_fevyy")
 
-[connection signal="area_entered" from="NewZoneLimit/UpLimit" to="NewZoneLimit" method="_on_up_limit_area_entered"]
-[connection signal="body_entered" from="NewZoneLimit/UpLimit" to="NewZoneLimit" method="_on_up_limit_body_entered"]
-[connection signal="area_entered" from="NewZoneLimit/LeftLimit" to="NewZoneLimit" method="_on_left_limit_area_entered"]
+[connection signal="body_entered" from="NewZoneLimit/TopLimit" to="NewZoneLimit" method="_on_top_limit_body_entered"]
 [connection signal="body_entered" from="NewZoneLimit/LeftLimit" to="NewZoneLimit" method="_on_left_limit_body_entered"]
-[connection signal="area_entered" from="NewZoneLimit/DownLimit" to="NewZoneLimit" method="_on_down_limit_area_entered"]
-[connection signal="body_entered" from="NewZoneLimit/DownLimit" to="NewZoneLimit" method="_on_down_limit_body_entered"]
-[connection signal="area_entered" from="NewZoneLimit/RightLimit" to="NewZoneLimit" method="_on_right_limit_area_entered"]
+[connection signal="body_entered" from="NewZoneLimit/BottomLimit" to="NewZoneLimit" method="_on_bottom_limit_body_entered"]
 [connection signal="body_entered" from="NewZoneLimit/RightLimit" to="NewZoneLimit" method="_on_right_limit_body_entered"]
