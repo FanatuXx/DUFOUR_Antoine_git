@@ -18,7 +18,7 @@ var lifespan: float = 10.0
 var fall_direction: Vector2
 
 ## Signal
-signal on_collision_with_character_entered()
+signal on_meteorite_collision_with_character()
 
 
 ##BUILT-IN FUNCTIONS
@@ -61,7 +61,7 @@ func auto_destroy_after_lifespan() -> void:
 func _on_body_entered(body: Node2D) -> void:
 	if (body is Character):
 		on_collision()
-		on_collision_with_character_entered.emit()
+		on_meteorite_collision_with_character.emit()
 		
 	
 	

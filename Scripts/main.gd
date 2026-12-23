@@ -64,30 +64,30 @@ func connect_callbacks() -> void:
 	hud.request_start_game.connect(start_game)
 	
 # Set character's position to white hole's position in the main scene
-func on_character_entered_black_hole() -> void:
+func teleport_to_white_hole() -> void:
 	character.position = white_hole.global_position
 
 # Assign the new black & white holes to the corresponding variables + connect black hole callback
 func on_hole_created(new_hole: Hole) -> void:
 	if new_hole is BlackHole:
 		black_hole = new_hole
-		black_hole.on_character_entered.connect(on_character_entered_black_hole)
+		black_hole.on_character_entered_black_hole.connect(teleport_to_white_hole)
 	else:
 		white_hole = new_hole
 		
 # Connect meteorite callback
 func on_meteorite_created(meteorite: Meteorite) -> void:
-	meteorite.on_collision_with_character_entered.connect(on_character_entered_meteorite)
+	meteorite.on_meteorite_collision_with_character.connect(reduce_character_life)
 	
-func on_character_entered_meteorite() -> void:
+func reduce_character_life() -> void:
 	life_nb -= 1
 	if (life_nb == 0):
 		trigger_game_over()
 	
 func on_fuel_created(fuel_scene: Fuel) -> void:
-	fuel_scene.on_character_entered_fuel.connect(on_character_entered_fuel)
+	fuel_scene.on_character_entered_fuel.connect(add_fuel)
 	
-func on_character_entered_fuel() -> void:
+func add_fuel() -> void:
 	fuel += 20
 
 func start_game() -> void:

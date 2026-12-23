@@ -38,7 +38,7 @@ func _ready() -> void:
 	
 ## CUSTOM FUNCTIONS
 func connect_callbacks() -> void:
-	new_zone_limit.on_character_entered.connect(renew_holes.call_deferred)
+	new_zone_limit.on_character_going_out_of_screen.connect(renew_holes.call_deferred)
 	hud.request_start_game.connect(start_game)
 
 # Clear black & whites holes & create new ones

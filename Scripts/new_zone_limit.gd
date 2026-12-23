@@ -2,13 +2,13 @@ extends Node2D
 class_name NewZoneLimit
 
 ## Signal
-signal on_character_entered(character: Node)
+signal on_character_going_out_of_screen(character: Node)
 
 
 ## CUSTOM FUNCTIONS
 func detect_character_out_of_screen(body: Node2D) -> void:
 	if (body is Character):
-		on_character_entered.emit()
+		on_character_going_out_of_screen.emit()
 
 
 ## SIGNAL FUNCTIONS

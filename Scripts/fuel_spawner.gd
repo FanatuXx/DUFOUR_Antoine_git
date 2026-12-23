@@ -32,7 +32,7 @@ func _ready() -> void:
 	
 ## CUSTOM FUNCTIONS
 func connect_callbacks() -> void:
-	new_zone_limit.on_character_entered.connect(renew_fuel.call_deferred)
+	new_zone_limit.on_character_going_out_of_screen.connect(renew_fuel.call_deferred)
 	hud.request_start_game.connect(start_game)
 
 # Clear fuel & create a new one
