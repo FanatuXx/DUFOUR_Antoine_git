@@ -6,9 +6,6 @@
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sd512"]
 bg_color = Color(0.026425395, 0.38098475, 0.41660327, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jo1ms"]
-bg_color = Color(0.036556315, 0.03655632, 0.03655632, 0.49803922)
-
 [node name="HUD" type="CanvasLayer" unique_id=1178427335]
 script = ExtResource("1_jo1ms")
 
@@ -127,7 +124,6 @@ offset_right = -22.0
 offset_bottom = 220.0
 grow_horizontal = 0
 grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_jo1ms")
 
 [node name="LabelTitle" type="Label" parent="PanelCredits" unique_id=693950953]
 layout_mode = 1
