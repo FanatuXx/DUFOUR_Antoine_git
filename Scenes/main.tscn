@@ -35,7 +35,16 @@ size = Vector2(20, 648)
 [node name="Main" type="Node" unique_id=1003595295]
 script = ExtResource("1_jjvhh")
 
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1235616218]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_6iyac")
+
 [node name="Background" type="Sprite2D" parent="." unique_id=263061767]
+visible = false
 position = Vector2(573, 322.99997)
 scale = Vector2(1.2666667, 1.3296295)
 texture = ExtResource("2_6iyac")
