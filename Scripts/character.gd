@@ -5,6 +5,8 @@ enum PartOfScreen { TOP_LEFT, TOP_RIGHT, BOTTOM_LEFT, BOTTOM_RIGHT }
 
 ## Scene elements
 @onready var sprite_2d: Sprite2D = $Sprite2D
+@onready var new_zone_limit: NewZoneLimit = %NewZoneLimit
+
 
 ## Parameters
 @export var speed: float
@@ -46,23 +48,14 @@ func _physics_process(delta: float) -> void:
 		
 		get_character_position_on_screen() # Set character_position_on_screen variable
 
-		# When the character reaches the end of the screen, its position is set to the oppoiste side (top <-> down & left <-> right) 
-		if (position.x >= screen.end.x + margin): 
-			position.x = screen.position.x + margin # I add (or subtract) 1 to be sure not to fall in an infinite loop of setting the position to the opposite side
-			
-		if (position.x <= screen.position.x - margin):
-			position.x = screen.end.x - margin
-			
-		if (position.y <= screen.position.y - margin):
-			position.y = screen.end.y - margin 
-			
-		if (position.y >= screen.end.y + margin):
-			position.y = screen.position.y + margin
-
 
 ## CUSTOM FUNCTIONS 
 func connect_callbacks() -> void:
 	get_tree().root.size_changed.connect(on_viewport_size_changed) # Allow to recognize when the window is resized
+	new_zone_limit.on_character_going_up.connect(teleport_character_to_bottom)
+	new_zone_limit.on_character_going_left.connect(teleport_character_to_right)
+	new_zone_limit.on_character_going_down.connect(teleport_character_to_top)
+	new_zone_limit.on_character_going_right.connect(teleport_character_to_left)
 
 # Assign rotation_direction based on input	
 func get_input():
@@ -82,13 +75,29 @@ func get_character_position_on_screen():
 	elif (position.x > mid_screen_x && position.y > mid_screen_y):
 		character_position_on_screen = PartOfScreen.BOTTOM_RIGHT
 		
+		
 func on_viewport_size_changed() -> void:
 	set_viewport_size_based_variables()
+
 
 func set_viewport_size_based_variables() -> void:
 	screen = get_viewport_rect()
 	mid_screen_x = screen.end.x / 2
 	mid_screen_y = screen.end.y / 2
+	
+
+## SIGNAL FUNCTIONS
+func teleport_character_to_bottom() -> void:
+	position.y = screen.end.y - margin
+	
+func teleport_character_to_right() -> void:
+	position.x = screen.end.x - margin
+	
+func teleport_character_to_top() -> void:
+	position.y = screen.position.y + margin
+	
+func teleport_character_to_left() -> void:
+	position.x = screen.position.x + margin
 
 
 	
