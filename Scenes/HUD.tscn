@@ -3,11 +3,137 @@
 [ext_resource type="Script" uid="uid://1n5hrv18avwt" path="res://Scripts/hud.gd" id="1_jo1ms"]
 [ext_resource type="FontFile" uid="uid://dxm4yhomov6bv" path="res://Assets/Fonts/DrawKidsRegular-9M34j.ttf" id="1_sd512"]
 
+[sub_resource type="Animation" id="Animation_jo1ms"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1e-05, 1e-05)]
+}
+
+[sub_resource type="Animation" id="Animation_psnte"]
+resource_name = "scale_game_name"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1.5, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.9, 0.9), Vector2(0.95, 0.95), Vector2(0.85, 0.85), Vector2(0.9, 0.9)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_s3jbq"]
+_data = {
+&"RESET": SubResource("Animation_jo1ms"),
+&"scale_game_name": SubResource("Animation_psnte")
+}
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sd512"]
 bg_color = Color(0.026425395, 0.38098475, 0.41660327, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jo1ms"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
 [node name="HUD" type="CanvasLayer" unique_id=1178427335]
 script = ExtResource("1_jo1ms")
+
+[node name="GameName" type="Control" parent="." unique_id=982484109]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -249.0
+offset_top = 57.0
+offset_right = 251.0
+offset_bottom = 265.0
+grow_horizontal = 2
+scale = Vector2(1e-05, 1e-05)
+pivot_offset = Vector2(246, 104)
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.9, 0.9)
+
+[node name="LabelName" type="Label" parent="GameName" unique_id=521641676]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -260.0
+offset_top = -104.0
+offset_right = 260.0
+offset_bottom = 23.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.93570983, 0.93570983)
+theme_override_constants/outline_size = 20
+theme_override_fonts/font = ExtResource("1_sd512")
+theme_override_font_sizes/font_size = 100
+text = "OUT OF FUEL"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LabelFull" type="Label" parent="GameName" unique_id=1716295093]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 36.05475
+offset_top = -1.126709
+offset_right = 239.05475
+offset_bottom = 100.87329
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.93570983, 0.93570983)
+theme_override_colors/font_color = Color(0.827451, 0, 0.03529412, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("1_sd512")
+theme_override_font_sizes/font_size = 80
+text = "FULL !"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LabelStrike" type="Label" parent="GameName" unique_id=212352475]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 11.726532
+offset_top = -113.74697
+offset_right = 226.72653
+offset_bottom = 13.253029
+grow_horizontal = 2
+grow_vertical = 2
+rotation = -0.17453292
+scale = Vector2(0.93570983, 0.93570983)
+theme_override_colors/font_color = Color(0.8269765, 0, 0.03710515, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("1_sd512")
+theme_override_font_sizes/font_size = 100
+text = "____"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="GameName" unique_id=174897769]
+libraries/ = SubResource("AnimationLibrary_s3jbq")
 
 [node name="LabelTimer" type="Label" parent="." unique_id=144579794]
 unique_name_in_owner = true
@@ -47,15 +173,17 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -52.5
-offset_top = -69.5
+offset_top = -19.5
 offset_right = 52.5
-offset_bottom = -10.5
+offset_bottom = 39.500183
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_constants/outline_size = 10
 theme_override_fonts/font = ExtResource("1_sd512")
 theme_override_font_sizes/font_size = 40
 text = "START"
+flat = true
 
 [node name="ButtonCredits" type="Button" parent="." unique_id=786606076]
 unique_name_in_owner = true
@@ -65,15 +193,38 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -71.5
-offset_top = 10.5
+offset_top = 60.5
 offset_right = 71.5
-offset_bottom = 69.5
+offset_bottom = 119.50018
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_constants/outline_size = 10
 theme_override_fonts/font = ExtResource("1_sd512")
 theme_override_font_sizes/font_size = 40
 text = "CREDITS"
+flat = true
+
+[node name="ButtonQuit" type="Button" parent="." unique_id=1009324121]
+unique_name_in_owner = true
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -40.5
+offset_top = 140.5
+offset_right = 40.5
+offset_bottom = 199.50018
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("1_sd512")
+theme_override_font_sizes/font_size = 40
+text = "QUIT
+"
+flat = true
 
 [node name="GameOverAudio" type="AudioStreamPlayer" parent="." unique_id=1154906948]
 
@@ -215,19 +366,20 @@ offset_top = 40.0
 offset_right = 400.0
 offset_bottom = 190.0
 grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_jo1ms")
 
 [node name="LabelGameOver" type="Label" parent="PanelGameOver" unique_id=1075223621]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -400.0
-offset_right = 400.0
-offset_bottom = 90.0
+offset_left = -184.0
+offset_right = 184.0
+offset_bottom = 102.0
 grow_horizontal = 2
-theme_override_constants/outline_size = 10
+theme_override_constants/outline_size = 20
 theme_override_fonts/font = ExtResource("1_sd512")
-theme_override_font_sizes/font_size = 50
+theme_override_font_sizes/font_size = 100
 text = "GAME OVER"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -241,15 +393,17 @@ anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -400.0
-offset_top = -60.0
+offset_top = -20.0
 offset_right = 400.0
+offset_bottom = 40.0
 grow_horizontal = 2
 grow_vertical = 0
-theme_override_constants/outline_size = 7
+theme_override_constants/outline_size = 10
 theme_override_fonts/font = ExtResource("1_sd512")
-theme_override_font_sizes/font_size = 30
+theme_override_font_sizes/font_size = 40
 text = "you ran out of fuel... idiot"
 horizontal_alignment = 1
 
 [connection signal="pressed" from="ButtonStart" to="." method="_on_button_start_pressed"]
 [connection signal="pressed" from="ButtonCredits" to="." method="_on_button_credits_pressed"]
+[connection signal="pressed" from="ButtonQuit" to="." method="_on_button_quit_pressed"]

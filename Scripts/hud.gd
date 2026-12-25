@@ -6,12 +6,16 @@ class_name HUD
 @onready var label_lives: Label = %LabelLives
 @onready var button_start: Button = %ButtonStart
 @onready var button_credits: Button = %ButtonCredits
+@onready var button_quit: Button = %ButtonQuit
 @onready var game_over_audio: AudioStreamPlayer = $GameOverAudio
 @onready var progress_bar_fuel: ProgressBar = %ProgressBarFuel
 @onready var label_fuel: Label = %LabelFuel
 @onready var panel_credits: Panel = %PanelCredits
 @onready var panel_game_over: Panel = %PanelGameOver
 @onready var label_reason: Label = %LabelReason
+@onready var game_name: Control = %GameName
+@onready var animation_player: AnimationPlayer = $GameName/AnimationPlayer
+
 
 
 ## Runtime
@@ -19,6 +23,7 @@ var seconds: int = 0
 var minutes: int = 0
 var time_start: int = 0
 var elapsed_time: int = 0
+var scale_up: bool = true
 
 
 ## Signal
@@ -28,6 +33,7 @@ signal request_start_game
 ## BUILT-IN FUNCTIONS
 func _ready() -> void:
 	time_start = (int)(Time.get_unix_time_from_system())
+	animation_player.play("scale_game_name")
 	
 func _process(delta: float) -> void:
 	elapsed_time = (int)(Time.get_unix_time_from_system() - time_start)
@@ -57,18 +63,13 @@ func update_fuel(new_fuel: float) -> void:
 func update_game_over_reason(reason: String) -> void:
 	label_reason.text = reason
 
-func _on_button_start_pressed() -> void:
-	button_start.visible = false
-	panel_game_over.visible = false
-	request_start_game.emit()
-	hide_credits()
-	show_in_game_hud()
-	time_start = Time.get_unix_time_from_system()
+
 	
 func on_game_over() -> void:
-	button_start.text = "Restart"
+	button_start.text = "RESTART"
 	button_start.visible = true
 	button_credits.visible = true
+	button_quit.visible = true
 	panel_game_over.visible = true
 	label_timer.visible = false
 	label_lives.visible = false 
@@ -76,16 +77,31 @@ func on_game_over() -> void:
 	progress_bar_fuel.visible = false
 	game_over_audio.play()	
 	
-func _on_button_credits_pressed() -> void:
-	panel_credits.visible = !panel_credits.visible
-
 func hide_credits() -> void:
 	panel_credits.visible = false
 	button_credits.visible = false 
-	
 	
 func show_in_game_hud() -> void:
 	label_timer.visible = true
 	label_lives.visible = true 
 	label_fuel.visible = true 
 	progress_bar_fuel.visible = true
+	
+	
+## SIGNAL FUNCTIONS
+func _on_button_start_pressed() -> void:
+	button_start.visible = false
+	panel_game_over.visible = false
+	request_start_game.emit()
+	hide_credits()
+	button_quit.visible = false
+	game_name.visible = false
+	animation_player.stop()
+	show_in_game_hud()
+	time_start = Time.get_unix_time_from_system()
+	
+func _on_button_credits_pressed() -> void:
+	panel_credits.visible = !panel_credits.visible
+	
+func _on_button_quit_pressed() -> void:
+	get_tree().quit()
