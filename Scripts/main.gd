@@ -152,10 +152,6 @@ func set_game_over_reason() -> void:
 	elif (life_nb == 0):
 		hud.update_game_over_reason("you shouldn't kiss asteroids, you know...")
 		
-func on_viewport_size_changed() -> void:
-	await get_tree().process_frame # Wait next frame to be sure the new values had been set in character 
-	set_viewport_size_based_variables()
-	set_out_of_screen_areas_position()
 	
 func set_viewport_size_based_variables() -> void:
 	screen = character.screen
@@ -167,3 +163,10 @@ func set_out_of_screen_areas_position():
 	left_limit.position = Vector2(screen.position.x - margin, mid_screen_y)
 	bottom_limit.position = Vector2(mid_screen_x, screen.end.y + margin)
 	right_limit.position = Vector2(screen.end.x + margin, mid_screen_y)
+
+
+## SIGNAL FUNCTIONS
+func on_viewport_size_changed() -> void:
+	await get_tree().process_frame # Wait next frame to be sure the new values had been set in character 
+	set_viewport_size_based_variables()
+	set_out_of_screen_areas_position()

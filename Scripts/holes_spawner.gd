@@ -29,15 +29,14 @@ signal on_hole_created(new_hole: Hole)
 ## BUILT-IN FUNCTIONS
 func _ready() -> void:
 	connect_callbacks()
-	screen = get_viewport_rect()
-	mid_screen_x = screen.end.x / 2
-	mid_screen_y = screen.end.y / 2
+	set_viewport_size_based_variables()
 	spawn_new_hole(black_holes.pick_random())
 	spawn_new_hole(white_holes.pick_random())
 	
 	
 ## CUSTOM FUNCTIONS
 func connect_callbacks() -> void:
+	get_tree().root.size_changed.connect(on_viewport_size_changed)
 	new_zone_limit.on_character_going_out_of_screen.connect(renew_holes.call_deferred)
 	hud.request_start_game.connect(start_game)
 
@@ -77,7 +76,7 @@ func spawn_new_hole(scene_to_spawn: PackedScene) -> void:
 		# During runtime, set holes based on character position just before teleporting it 
 		# to be sure the black hole would always be next to character when changing screen, and the white hole far away
 		match character.character_position_on_screen:
-			character.PartOfScreen.TOP_LEFT:
+			character.PartOfScreen.BOTTOM_RIGHT:
 				if (new_hole is BlackHole):
 					new_hole.global_position.x = randf_range(mid_screen_x, screen.end.x - margin)	
 					new_hole.global_position.y = randf_range(mid_screen_y, screen.end.y - margin)
@@ -85,23 +84,23 @@ func spawn_new_hole(scene_to_spawn: PackedScene) -> void:
 					new_hole.global_position.x = randf_range(screen.position.x + margin, mid_screen_x)	
 					new_hole.global_position.y = randf_range(screen.position.y + top_margin, mid_screen_y)
 
-			character.PartOfScreen.TOP_RIGHT:
-				if (new_hole is BlackHole):
-					new_hole.global_position.x = randf_range(screen.position.x + margin, mid_screen_x)	
-					new_hole.global_position.y = randf_range(mid_screen_y, screen.end.y - margin)
-				if (new_hole is WhiteHole):
-					new_hole.global_position.x = randf_range(mid_screen_x, screen.end.x - margin)	
-					new_hole.global_position.y = randf_range(screen.position.y + top_margin, mid_screen_y)
-					
 			character.PartOfScreen.BOTTOM_LEFT:
 				if (new_hole is BlackHole):
+					new_hole.global_position.x = randf_range(screen.position.x + margin, mid_screen_x)	
+					new_hole.global_position.y = randf_range(mid_screen_y, screen.end.y - margin)
+				if (new_hole is WhiteHole):
+					new_hole.global_position.x = randf_range(mid_screen_x, screen.end.x - margin)	
+					new_hole.global_position.y = randf_range(screen.position.y + top_margin, mid_screen_y)
+					
+			character.PartOfScreen.TOP_RIGHT:
+				if (new_hole is BlackHole):
 					new_hole.global_position.x = randf_range(mid_screen_x, screen.end.x - margin)	
 					new_hole.global_position.y = randf_range(screen.position.y + top_margin, mid_screen_y)
 				if (new_hole is WhiteHole):
 					new_hole.global_position.x = randf_range(screen.position.x + margin, mid_screen_x)	
 					new_hole.global_position.y = randf_range(mid_screen_y, screen.end.y - margin)
 					
-			character.PartOfScreen.BOTTOM_RIGHT:
+			character.PartOfScreen.TOP_LEFT:
 				if (new_hole is BlackHole):
 					new_hole.global_position.x = randf_range(screen.position.x + margin, mid_screen_x)	
 					new_hole.global_position.y = randf_range(screen.position.y + top_margin, mid_screen_y)
@@ -126,3 +125,15 @@ func clear_holes() -> void:
 			
 func start_game() -> void:
 	game_is_launched = true
+	
+
+func set_viewport_size_based_variables() -> void:
+	screen = character.screen
+	mid_screen_x = character.mid_screen_x
+	mid_screen_y = character.mid_screen_y
+	
+
+## SIGNAL FUNCTIONS
+func on_viewport_size_changed() -> void:
+	await get_tree().process_frame # Wait next frame to be sure the new values had been set in character 
+	set_viewport_size_based_variables()
