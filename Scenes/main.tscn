@@ -21,7 +21,7 @@
 [ext_resource type="AudioStream" uid="uid://cvkx8j5xhfv22" path="res://Assets/Sounds/kuzu420-game-over-284367.mp3" id="19_fevyy"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_21xkr"]
-size = Vector2(1152, 15)
+size = Vector2(1152, 22)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6bp64"]
 size = Vector2(20, 648)
@@ -65,7 +65,7 @@ unique_name_in_owner = true
 position = Vector2(576, -40)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="NewZoneLimit/TopLimit" unique_id=1921201813]
-position = Vector2(0, 2.5)
+scale = Vector2(3, 1)
 shape = SubResource("RectangleShape2D_21xkr")
 
 [node name="LeftLimit" type="Area2D" parent="NewZoneLimit" unique_id=1802906164]
@@ -73,6 +73,7 @@ unique_name_in_owner = true
 position = Vector2(-40, 324)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="NewZoneLimit/LeftLimit" unique_id=149137458]
+scale = Vector2(1, 3)
 shape = SubResource("RectangleShape2D_6bp64")
 
 [node name="BottomLimit" type="Area2D" parent="NewZoneLimit" unique_id=14022093]
@@ -80,6 +81,7 @@ unique_name_in_owner = true
 position = Vector2(576, 688)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="NewZoneLimit/BottomLimit" unique_id=1549098208]
+scale = Vector2(3, 1)
 shape = SubResource("RectangleShape2D_344ge")
 
 [node name="RightLimit" type="Area2D" parent="NewZoneLimit" unique_id=1600785001]
@@ -87,6 +89,7 @@ unique_name_in_owner = true
 position = Vector2(1194, 324)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="NewZoneLimit/RightLimit" unique_id=382303239]
+scale = Vector2(1, 3)
 shape = SubResource("RectangleShape2D_ynf5e")
 
 [node name="HUD" parent="." unique_id=1178427335 instance=ExtResource("8_344ge")]
