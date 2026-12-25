@@ -45,6 +45,8 @@ var fuel: float = 100:
 # Assign first black & white holes to the corresponding variables when launching the game + connect callbacks
 func _ready() -> void:
 	connect_callbacks()
+	get_tree().root.size_changed.emit() # I do that to be sure the screen size depend variable have the correct values when lauching the game, 
+										# to prevent cases where player resize the screen before arriving in the main scene
 	for child in hole_spawner.get_children():
 		on_hole_created(child)
 		
@@ -148,7 +150,7 @@ func set_fuel(value: float) -> void:
 
 func set_game_over_reason() -> void:
 	if (fuel <= 0):
-		hud.update_game_over_reason("you ran out of fuel... idiot")
+		hud.update_game_over_reason("you ran out of fuel... you idiot")
 	elif (life_nb == 0):
 		hud.update_game_over_reason("you shouldn't kiss asteroids, you know...")
 		
