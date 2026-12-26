@@ -38,13 +38,13 @@ func start_spawning()-> void:
 func stop_timer()-> void:
 	spawn_timer.stop()
 	
-func clear_drops() -> void:
+func clear_meteorites() -> void:
 	for child in get_children():
 		if (child is Meteorite):
 			child.queue_free()
 
 func clear_and_stop() -> void:
-	clear_drops()
+	clear_meteorites()
 	stop_timer()
 	
 	
