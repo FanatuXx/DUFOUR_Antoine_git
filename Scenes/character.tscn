@@ -7,6 +7,7 @@
 size = Vector2(64, 45.714287)
 
 [node name="Character" type="CharacterBody2D" unique_id=355651796]
+motion_mode = 1
 script = ExtResource("1_lkv7d")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1263432351]
