@@ -68,54 +68,14 @@ func connect_callbacks() -> void:
 # Set character's position to white hole's position in the main scene
 func teleport_to_white_hole() -> void:
 	character.position = white_hole.global_position
-
-# Assign the new black & white holes to the corresponding variables + connect black hole callback
-func on_hole_created(new_hole: Hole) -> void:
-	if new_hole is BlackHole:
-		black_hole = new_hole
-		black_hole.on_character_entered_black_hole.connect(teleport_to_white_hole)
-	else:
-		white_hole = new_hole
-		
-# Connect meteorite callback
-func on_meteorite_created(meteorite: Meteorite) -> void:
-	meteorite.on_meteorite_collision_with_character.connect(reduce_character_life)
 	
 func reduce_character_life() -> void:
 	life_nb -= 1
 	if (life_nb == 0):
 		trigger_game_over()
 	
-func on_fuel_created(fuel_scene: Fuel) -> void:
-	fuel_scene.on_character_entered_fuel.connect(add_fuel)
-	
 func add_fuel() -> void:
 	fuel += 20
-
-func start_game() -> void:
-	init_variables()
-	
-	if(games_played > 0):
-		hole_spawner.renew_holes()
-		
-	meteorite_spawner.start_spawning()
-	meteorite_spawner_2.start_spawning()
-	hole_spawner.game_is_launched = true
-	game_is_launched = true
-	character.game_is_launched = true
-	character.speed = 150.0
-	character.visible = true
-	character.is_alive = true
-	
-	if (games_played > 0):
-		character.position = character_starting_point
-		character.rotation = 0.0
-	
-	if (audio_stream_game_over.playing == true):
-		audio_stream_game_over.stop()
-		
-	if (audio_stream_playing.playing == false):
-		audio_stream_playing.play()
 
 func trigger_game_over() -> void:
 	meteorite_spawner.clear_and_stop()
@@ -166,9 +126,47 @@ func set_out_of_screen_areas_position():
 	bottom_limit.position = Vector2(mid_screen_x, screen.end.y + margin)
 	right_limit.position = Vector2(screen.end.x + margin, mid_screen_y)
 
-
-## SIGNAL FUNCTIONS
 func on_viewport_size_changed() -> void:
 	await get_tree().process_frame # Wait next frame to be sure the new values had been set in character 
 	set_viewport_size_based_variables()
 	set_out_of_screen_areas_position()
+	
+# Assign the new black & white holes to the corresponding variables + connect black hole callback
+func on_hole_created(new_hole: Hole) -> void:
+	if new_hole is BlackHole:
+		black_hole = new_hole
+		black_hole.on_character_entered_black_hole.connect(teleport_to_white_hole)
+	else:
+		white_hole = new_hole
+		
+# Connect meteorite callback
+func on_meteorite_created(meteorite: Meteorite) -> void:
+	meteorite.on_meteorite_collision_with_character.connect(reduce_character_life)
+	
+func on_fuel_created(fuel_scene: Fuel) -> void:
+	fuel_scene.on_character_entered_fuel.connect(add_fuel)
+
+func start_game() -> void:
+	init_variables()
+	
+	if(games_played > 0):
+		hole_spawner.renew_holes()
+		
+	meteorite_spawner.start_spawning()
+	meteorite_spawner_2.start_spawning()
+	hole_spawner.game_is_launched = true
+	game_is_launched = true
+	character.game_is_launched = true
+	character.speed = 150.0
+	character.visible = true
+	character.is_alive = true
+	
+	if (games_played > 0):
+		character.position = character_starting_point
+		character.rotation = 0.0
+	
+	if (audio_stream_game_over.playing == true):
+		audio_stream_game_over.stop()
+		
+	if (audio_stream_playing.playing == false):
+		audio_stream_playing.play()

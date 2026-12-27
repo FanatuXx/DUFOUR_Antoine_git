@@ -62,8 +62,6 @@ func update_fuel(new_fuel: float) -> void:
 	
 func update_game_over_reason(reason: String) -> void:
 	label_reason.text = reason
-
-
 	
 func on_game_over() -> void:
 	button_start.text = "RESTART"

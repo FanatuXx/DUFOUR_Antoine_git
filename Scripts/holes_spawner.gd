@@ -11,7 +11,6 @@ class_name HoleSpawner
 ## Parameters 
 @export var black_holes: Array[PackedScene]
 @export var white_holes: Array[PackedScene]
-@export var distance_from_: float = 0.0
 
 ## Runtime
 var distance_between_holes: float
@@ -73,7 +72,7 @@ func spawn_new_hole(scene_to_spawn: PackedScene) -> void:
 				new_hole.position.y = get_child(0).position.y + randf_range(margin * 2, margin * 4)
 	
 	else :			
-		# During runtime, set holes based on character position just before teleporting it 
+		# During runtime, set holes based on character position just after teleporting it 
 		# to be sure the black hole would always be next to character when changing screen, and the white hole far away
 		match character.character_position_on_screen:
 			character.PartOfScreen.BOTTOM_RIGHT:
@@ -133,7 +132,6 @@ func set_viewport_size_based_variables() -> void:
 	mid_screen_y = character.mid_screen_y
 	
 
-## SIGNAL FUNCTIONS
 func on_viewport_size_changed() -> void:
 	await get_tree().process_frame # Wait next frame to be sure the new values had been set in character 
 	set_viewport_size_based_variables()

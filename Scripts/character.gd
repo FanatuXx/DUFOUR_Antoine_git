@@ -85,8 +85,7 @@ func set_viewport_size_based_variables() -> void:
 	mid_screen_x = screen.end.x / 2
 	mid_screen_y = screen.end.y / 2
 	
-
-## SIGNAL FUNCTIONS
+	
 func teleport_character_to_bottom() -> void:
 	position.y = screen.end.y - margin
 	
